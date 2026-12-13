@@ -38,6 +38,8 @@ The page is a document first: everything below is progressive enhancement, and n
 - **Hover**: entries take a warm tint and an ochre edge, chips and nav items respond. All of it sits under `prefers-reduced-motion`, which switches transitions off.
 - **Source** in the footer links back to this repo.
 
+The `facts:` frontmatter field is the screening counterpart to `metrics:`: `facts: <statement>; <statement>; …` renders as one dotted italic line under the lede. It answers what a recruiter screens on before reading a bullet — role families, relocation, work authorization — so keep each clause short and concrete.
+
 ## Deploy
 
 Push to `main`. GitHub Actions builds the site, the PDF and the link card, and deploys to GitHub Pages. Custom domain `hire.shreyc.me` (Cloudflare CNAME to `sxc97.github.io`, DNS-only).

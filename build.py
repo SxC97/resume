@@ -95,6 +95,20 @@ def metrics(fm):
     return out
 
 
+def facts_html(fm) -> str:
+    """`facts: a; b; c` in frontmatter becomes one scannable line of screening answers."""
+    raw = (fm.get("facts") or "").strip()
+    if not raw:
+        return ""
+    parts = [p.strip() for p in raw.split(";") if p.strip()]
+    out = []
+    for i, part in enumerate(parts):
+        if i:
+            out.append('<span class="sep">·</span>')
+        out.append(f"<span>{inline(part)}</span>")
+    return "".join(out)
+
+
 def chips_html(cells, cls="chip"):
     return "".join(
         f'<div class="{cls}"><b>{v}</b><span>{l}</span></div>' for v, l in cells
@@ -189,6 +203,8 @@ def main():
         .replace("{{thesis}}", inline(summary_md))
         .replace("{{chips}}", chips_html(cells))
         .replace("{{nav}}", nav)
+        .replace("{{facts}}", facts_html(fm))
+        .replace("{{email}}", fm.get("email", ""))
         .replace("{{styles}}", css)
         .replace("{{content}}", content)
         .replace("{{updated}}", updated)

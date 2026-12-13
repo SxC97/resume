@@ -23,21 +23,23 @@
 <body>
 <main class="resume">
   <div class="progress" aria-hidden="true"><span></span></div>
-  <div class="top">
-    <div class="id">
-      <h1>{{name}}</h1>
-      <p class="headline">{{headline}}</p>
-    </div>
-    <div class="tools no-print">
-      <div class="reader" role="group" aria-label="Text size">
-        <button type="button" class="rbtn" data-scale="-1" aria-label="Smaller text">A&minus;</button>
-        <button type="button" class="rbtn" data-scale="1" aria-label="Larger text">A+</button>
+  <header class="masthead">
+    <h1>{{name}}</h1>
+    <p class="headline">{{headline}}</p>
+    <div class="meta">
+      <p class="contact">{{contact}}</p>
+      <div class="tools no-print">
+        <div class="reader" role="group" aria-label="Text size">
+          <button type="button" class="rbtn" data-scale="-1" aria-label="Smaller text">A&minus;</button>
+          <button type="button" class="rbtn" data-scale="1" aria-label="Larger text">A+</button>
+        </div>
+        <a class="mail" href="mailto:{{email}}">Email</a>
+        <a class="pdf" href="resume.pdf" download>Download PDF</a>
       </div>
-      <a class="pdf" href="resume.pdf" download>Download PDF</a>
     </div>
-  </div>
-  <p class="contact">{{contact}}</p>
+  </header>
   <p class="thesis">{{thesis}}</p>
+  <p class="facts">{{facts}}</p>
   <div class="chips no-print">{{chips}}</div>
   <div class="layout">
     <nav class="toc no-print" aria-label="Sections">{{nav}}</nav>

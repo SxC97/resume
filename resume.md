@@ -8,11 +8,12 @@ linkedin: https://linkedin.com/in/ShreyChoudhary
 github: https://github.com/SxC97
 website: ""
 metrics: 150+ | automation tools; 17K+ | projects audited; 65→98% | incidents in 12h; 3h→18m | upgrade validation
+facts: Open to platform, security, AI and hardware roles; Open to relocation; US citizen, no sponsorship required
 ---
 
 ## Summary
 
-Platform and security engineer working where cloud infrastructure, security and GenAI meet. I build the automation and AI-assisted tooling that lets a small team run a large analytics platform safely. US Citizen; no sponsorship required.
+Platform and security engineer working where cloud infrastructure, security and GenAI meet. I build the automation and AI-assisted tooling that lets a small team run a large analytics platform safely.
 
 ## Experience
 
