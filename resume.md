@@ -46,11 +46,11 @@ Platform and security engineer working where cloud infrastructure, security and 
 
 **Languages:** Python, TypeScript, Bash, SQL
 
-**Cloud & infra:** GCP (IAM, BigQuery, Cloud Storage, Compute), Terraform, Ansible, Kubernetes, Docker, Linux (cgroups, SSSD, process supervision)
+**Cloud & infra:** GCP (IAM, BigQuery, Cloud Storage, Compute), Terraform, Ansible, Kubernetes, Docker, Git, Linux (cgroups, SSSD, process supervision)
 
 **Security:** secret scanning, credential rotation, least-privilege access design, secure code review (XSS, TLS, rate limiting)
 
-**AI, automation & platforms:** Model Context Protocol servers, LLM application integration, AI agent tooling, CI/CD, Dataiku DSS, Grafana, OpenObserve
+**AI, automation & platforms:** Model Context Protocol servers, LLM application integration, AI agent tooling, CI/CD, REST APIs, Dataiku DSS, Grafana, OpenObserve
 
 ## Certifications and Education
 
