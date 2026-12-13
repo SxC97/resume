@@ -160,6 +160,10 @@ def main():
     (DIST / "og.html").write_text(og_html)
     (DIST / "CNAME").write_text("hire.shreyc.me\n")
     shutil.copyfile(ROOT / "assets" / "favicon.svg", DIST / "favicon.svg")
+    fonts_dst = DIST / "fonts"
+    fonts_dst.mkdir(exist_ok=True)
+    for font in (ROOT / "assets" / "fonts").iterdir():
+        shutil.copyfile(font, fonts_dst / font.name)
     print(f"wrote {DIST / 'index.html'} ({len(html)} bytes)")
     print(f"wrote {DIST / 'og.html'} ({len(og_html)} bytes)")
 

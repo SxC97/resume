@@ -24,15 +24,19 @@ jobs:
       - run: pip install markdown
       - name: Build site
         run: python build.py
-      - name: Build PDF
+      - name: Build PDF and link card
         run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 --directory dist &
+          SERVER=$!
+          sleep 1
           google-chrome --headless=new --no-sandbox --no-pdf-header-footer \
-            --print-to-pdf=dist/resume.pdf "file://$PWD/dist/index.html"
-      - name: Build link card
-        run: |
+            --virtual-time-budget=6000 \
+            --print-to-pdf=dist/resume.pdf "http://127.0.0.1:8123/index.html"
           google-chrome --headless=new --no-sandbox --hide-scrollbars \
+            --virtual-time-budget=6000 \
             --screenshot=dist/og.png --window-size=1200,630 \
-            "file://$PWD/dist/og.html"
+            "http://127.0.0.1:8123/og.html"
+          kill $SERVER
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
