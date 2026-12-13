@@ -32,7 +32,7 @@ The page is a document first: everything below is progressive enhancement, and n
 
 - **Sections collapse** from the chevron on each heading, and the collapsed set is remembered in `localStorage`. They ship expanded in the HTML and are only hidden once the script runs, so no-JS readers, crawlers and the print pass see every word; `@media print` forces them open regardless.
 - **Text size** with `A−` / `A+` sets a `--scale` multiplier on `:root` (0.9–1.25), remembered between visits. Print resets it to 100% so the PDF is unaffected.
-- **Section nav**: a sticky rail at ≥1080px, a wrapping row of chips below that, with the current section marked as you scroll.
+- **Section nav**: at ≥1160px the rail hangs in the page margin so the document column keeps its width and alignment; below that the same links are a wrapping row of chips. The current section is marked as you scroll.
 - **The `#` on a heading** copies a deep link to that section (falls back to setting the hash when the clipboard is unavailable).
 - **A 2px ochre progress hairline** tracks reading position.
 - **Hover**: entries take a warm tint and an ochre edge, chips and nav items respond. All of it sits under `prefers-reduced-motion`, which switches transitions off.
