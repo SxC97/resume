@@ -153,8 +153,8 @@ def split_sections(html: str):
             sections.append(chunk)
             continue
         title = re.sub(r"<[^>]+>", "", match.group(1)).strip()
-        sid = slugify(title)
         label = NAV_LABELS.get(title, title)
+        sid = slugify(label)
         nav.append(f'<a class="toc-link" href="#{sid}">{label}</a>')
         sections.append(
             f'<section class="sec" id="{sid}">'
