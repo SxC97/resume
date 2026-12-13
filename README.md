@@ -32,4 +32,4 @@ Push to `main`. GitHub Actions builds the site, the PDF and the link card, and d
 
 ## Design notes
 
-One warm paper, one ink, one brick accent, hairline rules; serif for the name and entry titles, mono for dates and labels. Everything is screen and print in one file: `@media print` collapses the layout to a single letter page, which is the artifact that gets forwarded. The link card in `templates/og.template.html` reuses the same palette so a pasted link and the page it opens look like the same document.
+One light field, one white card, one accent: indigo `#4f46e5` to violet `#8b5cf6`, used for the monogram, the section markers and the bullet dots. Sans throughout, tabular numerals in the metric strip, hairline borders rather than nested shadows. Everything is screen and print in one file: `@media print` drops the card and the accent down to a plain white letter page, which is the artifact that gets forwarded. The link card in `templates/og.template.html` reuses the same palette and monogram so a pasted link and the page it opens look like the same document.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🐴 {{name}} — Resume</title>
 <meta name="description" content="{{description}}">
-<meta name="theme-color" content="#f6f2ec">
+<meta name="theme-color" content="#f4f5f8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{{name}} — {{headline}}">
@@ -23,8 +23,11 @@
 <main class="resume">
   <div class="top">
     <div class="id">
-      <h1>{{name}}</h1>
-      <p class="headline">{{headline}}</p>
+      <div class="mark no-print" aria-hidden="true">SC</div>
+      <div>
+        <h1>{{name}}</h1>
+        <p class="headline">{{headline}}</p>
+      </div>
     </div>
     <a class="pdf no-print" href="resume.pdf" download>Download PDF</a>
   </div>
