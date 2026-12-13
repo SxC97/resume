@@ -119,10 +119,61 @@ def preprocess(body: str) -> str:
     return "\n".join(out)
 
 
+NAV_LABELS = {
+    "Selected Projects": "Projects",
+    "Certifications and Education": "Education",
+}
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>", "", text).lower()).strip("-")
+
+
+def wrap_entries(html: str) -> str:
+    """Group each <h3> and everything under it into a hoverable block."""
+    parts = re.split(r"(?=<h3>)", html)
+    return "".join(
+        f'<div class="entry">{part}</div>' if part.lstrip().startswith("<h3>") else part
+        for part in parts
+    )
+
+
+def split_sections(html: str):
+    """Split the body on <h2> and return (nav links, section markup).
+
+    Sections arrive expanded and are only collapsed by the script, so a reader
+    without JavaScript (or a crawler, or the printer) still gets every word.
+    """
+    nav, sections = [], []
+    for chunk in re.split(r"(?=<h2>)", html):
+        if not chunk.strip():
+            continue
+        match = re.match(r"<h2>(.*?)</h2>", chunk, re.S)
+        if not match:
+            sections.append(chunk)
+            continue
+        title = re.sub(r"<[^>]+>", "", match.group(1)).strip()
+        sid = slugify(title)
+        label = NAV_LABELS.get(title, title)
+        nav.append(f'<a class="toc-link" href="#{sid}">{label}</a>')
+        sections.append(
+            f'<section class="sec" id="{sid}">'
+            f'<h2><span class="sec-label">{title}</span>'
+            f'<button class="sec-toggle" type="button" aria-expanded="true" '
+            f'aria-controls="{sid}-body"><span class="chev" aria-hidden="true"></span>'
+            f'<span class="sr-only">Collapse {title}</span></button>'
+            f'<a class="anchor" href="#{sid}" aria-label="Link to {title}">#</a></h2>'
+            f'<div class="sec-body" id="{sid}-body">{wrap_entries(chunk[match.end():])}</div>'
+            f"</section>"
+        )
+    return "".join(nav), "".join(sections)
+
+
 def main():
     fm, body = parse_frontmatter((ROOT / "resume.md").read_text())
     summary_md, rest_md = split_summary(body)
-    content = markdown.markdown(preprocess(rest_md), extensions=["extra", "sane_lists"])
+    rendered = markdown.markdown(preprocess(rest_md), extensions=["extra", "sane_lists"])
+    nav, content = split_sections(rendered)
     css = (ROOT / "styles" / "resume.css").read_text()
     updated = datetime.date.today().strftime("%B %Y")
     cells = metrics(fm)
@@ -137,6 +188,7 @@ def main():
         .replace("{{contact}}", contact_html(fm))
         .replace("{{thesis}}", inline(summary_md))
         .replace("{{chips}}", chips_html(cells))
+        .replace("{{nav}}", nav)
         .replace("{{styles}}", css)
         .replace("{{content}}", content)
         .replace("{{updated}}", updated)

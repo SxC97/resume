@@ -26,6 +26,18 @@ google-chrome --headless=new --hide-scrollbars \
   --screenshot=dist/og.png --window-size=1200,630 "file://$PWD/dist/og.html"
 ```
 
+## Reader features
+
+The page is a document first: everything below is progressive enhancement, and none of it reaches the PDF.
+
+- **Sections collapse** from the chevron on each heading, and the collapsed set is remembered in `localStorage`. They ship expanded in the HTML and are only hidden once the script runs, so no-JS readers, crawlers and the print pass see every word; `@media print` forces them open regardless.
+- **Text size** with `A−` / `A+` sets a `--scale` multiplier on `:root` (0.9–1.25), remembered between visits. Print resets it to 100% so the PDF is unaffected.
+- **Section nav**: a sticky rail at ≥1080px, a wrapping row of chips below that, with the current section marked as you scroll.
+- **The `#` on a heading** copies a deep link to that section (falls back to setting the hash when the clipboard is unavailable).
+- **A 2px ochre progress hairline** tracks reading position.
+- **Hover**: entries take a warm tint and an ochre edge, chips and nav items respond. All of it sits under `prefers-reduced-motion`, which switches transitions off.
+- **Source** in the footer links back to this repo.
+
 ## Deploy
 
 Push to `main`. GitHub Actions builds the site, the PDF and the link card, and deploys to GitHub Pages. Custom domain `hire.shreyc.me` (Cloudflare CNAME to `sxc97.github.io`, DNS-only).

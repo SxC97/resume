@@ -22,18 +22,106 @@
 </head>
 <body>
 <main class="resume">
+  <div class="progress" aria-hidden="true"><span></span></div>
   <div class="top">
     <div class="id">
       <h1>{{name}}</h1>
       <p class="headline">{{headline}}</p>
     </div>
-    <a class="pdf no-print" href="resume.pdf" download>Download PDF</a>
+    <div class="tools no-print">
+      <div class="reader" role="group" aria-label="Text size">
+        <button type="button" class="rbtn" data-scale="-1" aria-label="Smaller text">A&minus;</button>
+        <button type="button" class="rbtn" data-scale="1" aria-label="Larger text">A+</button>
+      </div>
+      <a class="pdf" href="resume.pdf" download>Download PDF</a>
+    </div>
   </div>
   <p class="contact">{{contact}}</p>
   <p class="thesis">{{thesis}}</p>
   <div class="chips no-print">{{chips}}</div>
-  {{content}}
-  <div class="colophon no-print"><span>{{name}} · {{headline}}</span><span>updated {{updated}}</span></div>
+  <div class="layout">
+    <nav class="toc no-print" aria-label="Sections">{{nav}}</nav>
+    <div class="doc">{{content}}</div>
+  </div>
+  <footer class="colophon no-print">
+    <span>{{name}} · {{headline}}</span>
+    <span class="colophon-right">
+      <a class="src" href="https://github.com/SxC97/resume">Source<span aria-hidden="true"> ↗</span></a>
+      <span>updated {{updated}}</span>
+    </span>
+  </footer>
 </main>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* text size, remembered between visits */
+  var scale = parseFloat(get("resume-scale", "1")) || 1;
+  function applyScale() { root.style.setProperty("--scale", scale.toFixed(2)); }
+  applyScale();
+  document.querySelectorAll("[data-scale]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      scale = Math.min(1.25, Math.max(0.9, scale + Number(btn.dataset.scale) * 0.05));
+      applyScale(); set("resume-scale", scale.toFixed(2));
+    });
+  });
+
+  /* collapsible sections: expanded in the HTML, collapsed only here */
+  var collapsed = new Set((get("resume-collapsed", "") || "").split(",").filter(Boolean));
+  document.querySelectorAll(".sec").forEach(function (sec) {
+    var btn = sec.querySelector(".sec-toggle");
+    function apply(isCollapsed) {
+      sec.classList.toggle("collapsed", isCollapsed);
+      btn.setAttribute("aria-expanded", String(!isCollapsed));
+      if (isCollapsed) { collapsed.add(sec.id); } else { collapsed.delete(sec.id); }
+      set("resume-collapsed", Array.from(collapsed).join(","));
+    }
+    if (collapsed.has(sec.id)) apply(true);
+    btn.addEventListener("click", function () {
+      apply(!sec.classList.contains("collapsed"));
+    });
+  });
+
+  /* reading progress */
+  var bar = document.querySelector(".progress span");
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+  }
+
+  /* which section am I in */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc-link"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  function spy() {
+    var y = window.scrollY + window.innerHeight * 0.3, active = secs[0];
+    secs.forEach(function (s) { if (s.offsetTop <= y) { active = s; } });
+    links.forEach(function (a) {
+      a.classList.toggle("active", !!active && a.getAttribute("href") === "#" + active.id);
+    });
+  }
+  window.addEventListener("scroll", function () { onScroll(); spy(); }, { passive: true });
+  window.addEventListener("resize", function () { onScroll(); spy(); });
+  onScroll(); spy();
+
+  /* the # on a heading copies a deep link */
+  document.querySelectorAll(".anchor").forEach(function (a) {
+    a.title = "Copy link to this section";
+    a.addEventListener("click", function (e) {
+      if (!navigator.clipboard) { return; }
+      e.preventDefault();
+      var hash = a.getAttribute("href");
+      navigator.clipboard.writeText(location.origin + location.pathname + hash).then(function () {
+        var old = a.textContent;
+        a.textContent = "✓";
+        history.replaceState(null, "", hash);
+        setTimeout(function () { a.textContent = old; }, 1200);
+      }).catch(function () { location.hash = hash; });
+    });
+  });
+})();
+</script>
 </body>
 </html>
