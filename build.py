@@ -45,7 +45,7 @@ def preprocess(body: str) -> str:
     """`*Role* :: Dates` lines become a role/dates flex row."""
     out = []
     for line in body.splitlines():
-        m = re.match(r"^(.*?) :: (.+)$", line)
+        m = None if line.lstrip().startswith("-") else re.match(r"^(.*?) :: (.+)$", line)
         if m:
             left, right = m.group(1).strip(), m.group(2).strip()
             left = re.sub(r"^\*(.+)\*$", r"\1", left)

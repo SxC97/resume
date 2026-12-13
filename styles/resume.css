@@ -80,13 +80,15 @@ a:hover { text-decoration: underline; }
 }
 
 @media print {
-  @page { size: letter; margin: 12mm 13mm; }
-  body { background: #fff; font-size: 10.4pt; line-height: 1.4; }
+  @page { size: letter; margin: 7.5mm 10mm; }
+  body { background: #fff; font-size: 9.4pt; line-height: 1.26; }
   .resume { max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
   .no-print { display: none !important; }
-  h2 { margin: 14pt 0 5pt; }
-  h3 { margin: 9pt 0 0; }
-  li { margin: 1.5pt 0; break-inside: avoid; }
+  h2 { margin: 7pt 0 3pt; padding-bottom: 3px; }
+  h3 { margin: 5pt 0 0; }
+  p { margin: 3pt 0; }
+  li { margin: 0.5pt 0; break-inside: avoid; }
+  .entry-meta { margin: 1px 0 3px; }
   h2, h3 { break-after: avoid; }
   .entry-meta { break-after: avoid; }
   a { color: inherit; }
