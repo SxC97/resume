@@ -4,20 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{name}} — Resume</title>
-<meta name="description" content="{{headline}}">
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{name}} — {{headline}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{site}}">
+<meta property="og:image" content="{{site}}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{name}} — {{headline}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{site}}og.png">
 <style>{{styles}}</style>
 </head>
 <body>
 <main class="resume">
-  <header class="header">
-    <div class="header-main">
+  <div class="top">
+    <div class="id">
       <h1>{{name}}</h1>
       <p class="headline">{{headline}}</p>
     </div>
-    <a class="pdf-button no-print" href="resume.pdf" download>Download PDF</a>
-  </header>
+    <a class="pdf no-print" href="resume.pdf" download>Download PDF</a>
+  </div>
   <p class="contact">{{contact}}</p>
+  <p class="thesis">{{thesis}}</p>
+  <div class="chips no-print">{{chips}}</div>
   {{content}}
+  <div class="colophon no-print"><span>{{name}} · {{headline}}</span><span>updated {{updated}}</span></div>
 </main>
 </body>
 </html>

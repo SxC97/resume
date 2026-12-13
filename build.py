@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Build the resume site: resume.md -> dist/index.html (+ optional PDF via Chrome)."""
+"""Build the resume site: resume.md -> dist/index.html, dist/og.html (+ optional PDF via Chrome)."""
+import datetime
 import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+import markdown
+
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
+SITE = "https://hire.shreyc.me/"
 
 
 def parse_frontmatter(text: str):
@@ -27,18 +31,74 @@ def parse_frontmatter(text: str):
 def contact_html(fm):
     parts = []
     if fm.get("location"):
+        parts.append(f"<span>{fm['location']}</span>")
+    if fm.get("email"):
+        parts.append(f'<span><a href="mailto:{fm["email"]}">{fm["email"]}</a></span>')
+    if fm.get("phone"):
+        parts.append(
+            f'<span><a href="tel:{re.sub(r"[^0-9+]", "", fm["phone"])}">{fm["phone"]}</a></span>'
+        )
+    if fm.get("linkedin"):
+        parts.append(f'<span><a href="{fm["linkedin"]}">LinkedIn</a></span>')
+    if fm.get("github"):
+        parts.append(f'<span><a href="{fm["github"]}">GitHub</a></span>')
+    if fm.get("website"):
+        parts.append(
+            f'<span><a href="{fm["website"]}">{fm["website"].replace("https://", "")}</a></span>'
+        )
+    return '<span class="sep">·</span>'.join(parts)
+
+
+def contact_plain(fm):
+    """The same line for the link card, where links are not clickable."""
+    parts = []
+    if fm.get("location"):
         parts.append(fm["location"])
     if fm.get("email"):
-        parts.append(f'<a href="mailto:{fm["email"]}">{fm["email"]}</a>')
-    if fm.get("phone"):
-        parts.append(f'<a href="tel:{re.sub(r"[^0-9+]", "", fm["phone"])}">{fm["phone"]}</a>')
-    if fm.get("linkedin"):
-        parts.append(f'<a href="{fm["linkedin"]}">LinkedIn</a>')
-    if fm.get("github"):
-        parts.append(f'<a href="{fm["github"]}">GitHub</a>')
-    if fm.get("website"):
-        parts.append(f'<a href="{fm["website"]}">{fm["website"].replace("https://", "")}</a>')
-    return " · ".join(parts)
+        parts.append(fm["email"])
+    for key in ("linkedin", "github", "website"):
+        if fm.get(key):
+            parts.append(re.sub(r"^https?://(www\.)?", "", fm[key]).rstrip("/"))
+    return "   ·   ".join(parts)
+
+
+def split_summary(body):
+    """Peel the Summary section out of the document; it becomes the lede under the name."""
+    m = re.search(r"^## Summary[ \t]*\n(.*?)(?=^## )", body, re.S | re.M)
+    if not m:
+        return "", body
+    return m.group(1).strip(), body[: m.start()] + body[m.end():]
+
+
+def plain(text):
+    text = re.sub(r"[*_`]", "", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def inline(md_text):
+    """Markdown paragraph -> inline HTML with the outer <p> removed."""
+    html = markdown.markdown(md_text).strip()
+    m = re.fullmatch(r"<p>(.*)</p>", html, re.S)
+    return m.group(1).strip() if m else html
+
+
+def metrics(fm):
+    """`metrics: 150+ | automation tools; 17K+ | projects audited` -> [(value, label)]."""
+    out = []
+    for chunk in fm.get("metrics", "").split(";"):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        value, sep, label = chunk.partition("|")
+        out.append((value.strip(), label.strip()))
+    return out
+
+
+def chips_html(cells, cls="chip"):
+    return "".join(
+        f'<div class="{cls}"><b>{v}</b><span>{l}</span></div>' for v, l in cells
+    )
 
 
 def preprocess(body: str) -> str:
@@ -60,23 +120,48 @@ def preprocess(body: str) -> str:
 
 
 def main():
-    import markdown
-
     fm, body = parse_frontmatter((ROOT / "resume.md").read_text())
-    content = markdown.markdown(preprocess(body), extensions=["extra", "sane_lists"])
+    summary_md, rest_md = split_summary(body)
+    content = markdown.markdown(preprocess(rest_md), extensions=["extra", "sane_lists"])
     css = (ROOT / "styles" / "resume.css").read_text()
-    tpl = (ROOT / "templates" / "index.template.html").read_text()
+    updated = datetime.date.today().strftime("%B %Y")
+    cells = metrics(fm)
+    description = plain(summary_md)
+
     html = (
-        tpl.replace("{{name}}", fm.get("name", "Resume"))
+        (ROOT / "templates" / "index.template.html")
+        .read_text()
+        .replace("{{name}}", fm.get("name", "Resume"))
         .replace("{{headline}}", fm.get("headline", ""))
+        .replace("{{description}}", description)
         .replace("{{contact}}", contact_html(fm))
+        .replace("{{thesis}}", inline(summary_md))
+        .replace("{{chips}}", chips_html(cells))
         .replace("{{styles}}", css)
         .replace("{{content}}", content)
+        .replace("{{updated}}", updated)
+        .replace("{{site}}", SITE)
     )
+
+    og_html = (
+        (ROOT / "templates" / "og.template.html")
+        .read_text()
+        .replace("{{name}}", fm.get("name", "Resume"))
+        .replace("{{headline}}", fm.get("headline", ""))
+        .replace("{{contact_plain}}", contact_plain(fm))
+        .replace("{{thesis}}", plain(summary_md))
+        .replace("{{chips}}", chips_html(cells, "metric"))
+        .replace("{{site_short}}", re.sub(r"^https?://", "", SITE).rstrip("/"))
+        .replace("{{updated}}", updated)
+    )
+
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(html)
+    (DIST / "og.html").write_text(og_html)
     (DIST / "CNAME").write_text("hire.shreyc.me\n")
+    shutil.copyfile(ROOT / "assets" / "favicon.svg", DIST / "favicon.svg")
     print(f"wrote {DIST / 'index.html'} ({len(html)} bytes)")
+    print(f"wrote {DIST / 'og.html'} ({len(og_html)} bytes)")
 
     if "--pdf" in sys.argv:
         chrome = (

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{name}} — link card</title>
+<style>
+:root {
+  --paper: #f6f2ec;
+  --ink: #15161a;
+  --muted: #6b6659;
+  --rule: #d8cfc0;
+  --accent: #b0452a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 1200px; height: 630px; overflow: hidden; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 48px 58px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.frame { position: absolute; top: 22px; right: 22px; bottom: 22px; left: 22px; border: 1px solid var(--rule); }
+h1 {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 60px;
+  line-height: .96;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+.headline {
+  margin: 13px 0 0;
+  font-size: 12.5px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+.contact {
+  margin: 26px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--rule);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11.8px;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.thesis {
+  margin: 26px 0 0;
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  line-height: 1.44;
+  max-width: 980px;
+  letter-spacing: -.005em;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-top: auto;
+}
+.metric { padding: 13px 16px 12px; border-right: 1px solid var(--rule); }
+.metric:last-child { border-right: 0; }
+.metric b {
+  display: block;
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.metric span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.foot b { color: var(--ink); font-weight: 600; }
+.dot { width: 7px; height: 7px; background: var(--accent); border-radius: 1px; margin-right: 10px; }
+.foot .left { display: flex; align-items: center; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div>
+    <h1>{{name}}</h1>
+    <p class="headline">{{headline}}</p>
+  </div>
+  <p class="contact">{{contact_plain}}</p>
+  <p class="thesis">{{thesis}}</p>
+  <div class="metrics">{{chips}}</div>
+  <div class="foot">
+    <span class="left"><span class="dot"></span><b>{{site_short}}</b></span>
+    <span>updated {{updated}}</span>
+  </div>
+</body>
+</html>

@@ -28,6 +28,11 @@ jobs:
         run: |
           google-chrome --headless=new --no-sandbox --no-pdf-header-footer \
             --print-to-pdf=dist/resume.pdf "file://$PWD/dist/index.html"
+      - name: Build link card
+        run: |
+          google-chrome --headless=new --no-sandbox --hide-scrollbars \
+            --screenshot=dist/og.png --window-size=1200,630 \
+            "file://$PWD/dist/og.html"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

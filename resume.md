@@ -7,6 +7,7 @@ phone: ""
 linkedin: https://linkedin.com/in/ShreyChoudhary
 github: https://github.com/SxC97
 website: ""
+metrics: 150+ | automation tools; 17K+ | projects audited; 65→98% | incidents in 12h; 3h→18m | upgrade validation
 ---
 
 ## Summary
